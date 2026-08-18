@@ -12,7 +12,7 @@ import {
   createEvent,
   updateEvent,
   deleteEvent as deleteEventFn,
-  getPercusionistas,
+  getAllUsers,
   assignPercToEvent,
 } from "@/lib/firestore";
 
@@ -43,7 +43,7 @@ export default function AdminPage() {
   const loadData = async () => {
     setLoadingData(true);
     try {
-      const [evts, prs] = await Promise.all([getEvents(), getPercusionistas()]);
+      const [evts, prs] = await Promise.all([getEvents(), getAllUsers()]);
       setEvents(evts);
       setPercs(prs);
     } catch (err) {
@@ -171,6 +171,12 @@ export default function AdminPage() {
           onClick={() => { setTab("percs"); setView("list"); setAssignEvent(null); }}
         >
           <Icon name="users" size={18} /> Percusionistas
+        </button>
+        <button
+          className={`sidebar-link ${tab === "myevents" ? "active" : ""}`}
+          onClick={() => { setTab("myevents"); setView("list"); setAssignEvent(null); }}
+        >
+          <Icon name="music" size={18} /> Mis Eventos
         </button>
 
         <div style={{ flex: 1 }} />
@@ -315,6 +321,63 @@ export default function AdminPage() {
                 })}
               </div>
             )}
+          </div>
+        )}
+
+        {/* MIS EVENTOS TAB */}
+        {tab === "myevents" && (
+          <div>
+            <h1 style={{ fontWeight: 800, fontSize: "1.8rem", marginBottom: 4 }}>Mis Eventos</h1>
+            <p style={{ color: "var(--gris)", fontSize: 14, marginBottom: 28 }}>
+              Eventos donde estás asignado como percusionista
+            </p>
+            {(() => {
+              const myEvents = events.filter((e) => e.assignments && e.assignments[user.uid]);
+              if (loadingData) return <p style={{ color: "var(--gris)" }}>Cargando...</p>;
+              if (myEvents.length === 0) return (
+                <div className="card" style={{ textAlign: "center", padding: 64 }}>
+                  <div style={{ fontSize: 48, marginBottom: 16 }}>🎶</div>
+                  <h3 style={{ fontWeight: 700 }}>Sin eventos asignados</h3>
+                  <p style={{ color: "var(--gris)", marginTop: 8 }}>
+                    Cuando te asignen a un evento, aparecerá acá.
+                  </p>
+                </div>
+              );
+              return (
+                <div style={{ display: "grid", gap: 16 }}>
+                  {myEvents.map((evt) => {
+                    const myRole = evt.assignments[user.uid];
+                    const dl = DRUM_LINES.find((d) => d.key === myRole);
+                    return (
+                      <div key={evt.id} className="card card-accent-naranja">
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
+                          <div>
+                            <h3 style={{ fontWeight: 700, fontSize: "1.1rem", marginBottom: 6 }}>{evt.title}</h3>
+                            <span className="badge badge-naranja">{evt.type}</span>
+                          </div>
+                          {dl && (
+                            <div className="card" style={{ padding: "10px 18px", textAlign: "center", background: "var(--verde-light)", boxShadow: "3px 4px 0 rgba(29,107,79,0.12)" }}>
+                              <div style={{ fontWeight: 800, fontSize: 14, color: "var(--verde)" }}>{dl.label}</div>
+                              <div style={{ fontSize: 11, color: "var(--gris)", marginTop: 2 }}>Tu rol</div>
+                            </div>
+                          )}
+                        </div>
+                        <div className="event-meta">
+                          <span><Icon name="calendar" size={16} /> {evt.date}</span>
+                          <span><Icon name="mapPin" size={16} /> {evt.location}</span>
+                          <span><Icon name="clock" size={16} /> {evt.startTime} — {evt.endTime}</span>
+                        </div>
+                        {evt.hasRehearsal && (
+                          <div className="badge badge-verde" style={{ marginTop: 14, padding: "8px 14px", fontSize: 13 }}>
+                            🎵 Ensayo: {evt.rehearsalDate} — {evt.rehearsalTime}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()}
           </div>
         )}
       </main>
