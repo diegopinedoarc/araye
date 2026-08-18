@@ -250,6 +250,47 @@ export default function AdminPage() {
                               )
                           )}
                         </div>
+                        {/* Asignados por instrumento */}
+                        {Object.keys(evt.assignments || {}).length > 0 && (
+                          <div style={{ marginTop: 14, padding: 14, background: "rgba(29,107,79,0.04)", borderRadius: "12px 12px 12px 4px" }}>
+                            <div style={{ fontWeight: 700, fontSize: 12, color: "var(--gris)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                              Asignados
+                            </div>
+                            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                              {DRUM_LINES.map((d) => {
+                                const assignedPercs = Object.entries(evt.assignments || {})
+                                  .filter(([, role]) => role === d.key)
+                                  .map(([uid]) => percs.find((p) => p.uid === uid))
+                                  .filter(Boolean);
+                                if (assignedPercs.length === 0) return null;
+                                const needed = evt.formation?.[d.key] || 0;
+                                const full = assignedPercs.length >= needed;
+                                return (
+                                  <div key={d.key} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
+                                    <span className={`badge ${full ? "badge-verde" : "badge-naranja"}`} style={{ minWidth: 90 }}>
+                                      {d.label} {assignedPercs.length}/{needed}
+                                    </span>
+                                    <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+                                      {assignedPercs.map((p) => (
+                                        <span key={p.uid} style={{
+                                          padding: "3px 10px",
+                                          borderRadius: "8px 8px 8px 3px",
+                                          background: "var(--blanco)",
+                                          border: "1px solid var(--borde)",
+                                          fontSize: 12,
+                                          fontWeight: 600,
+                                          color: "var(--azul)",
+                                        }}>
+                                          {p.name || p.email}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
                       </div>
                       <div style={{ display: "flex", flexDirection: "column", gap: 8, flexShrink: 0 }}>
                         <button
