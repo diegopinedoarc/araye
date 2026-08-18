@@ -60,7 +60,7 @@ export default function DashboardPage() {
           style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 24px" }}
         >
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <Image src="/logo.png" alt="Arayé" width={36} height={36} style={{ borderRadius: 6 }} />
+            <Image src="/logo.png" alt="Arayé" width={36} height={36} />
             <span style={{ fontFamily: "Poppins", fontWeight: 800, fontSize: "1.1rem", color: "var(--azul)" }}>
               ARAYÉ
             </span>

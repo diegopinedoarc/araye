@@ -61,7 +61,7 @@ export default function LoginPage() {
       }}
     >
       <Link href="/" style={{ marginBottom: 32, display: "flex", alignItems: "center", gap: 10 }}>
-        <Image src="/logo.png" alt="Arayé" width={48} height={48} style={{ borderRadius: 8 }} />
+        <Image src="/logo.png" alt="Arayé" width={48} height={48} />
         <span style={{ fontFamily: "Poppins", fontWeight: 800, fontSize: "1.5rem", color: "var(--azul)" }}>
           ARAYÉ
         </span>

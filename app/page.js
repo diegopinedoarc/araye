@@ -18,7 +18,7 @@ export default function LandingPage() {
           }}
         >
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <Image src="/logo.png" alt="Arayé" width={40} height={40} style={{ borderRadius: 8 }} />
+            <Image src="/logo.png" alt="Arayé" width={40} height={40} />
             <span
               style={{
                 fontFamily: "Poppins, sans-serif",
