@@ -2,97 +2,110 @@
 
 export default function AnimatedBackground() {
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 0,
-        pointerEvents: "none",
-        overflow: "hidden",
-      }}
-      aria-hidden="true"
-    >
+    <>
       <style>{`
-        @keyframes pulse1 {
-          0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.18; }
-          50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.06; }
+        .araye-bg-layer {
+          position: fixed;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          overflow: hidden;
         }
-        @keyframes pulse2 {
-          0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.15; }
-          50% { transform: translate(-50%, -50%) scale(1.7); opacity: 0.05; }
+
+        .araye-circle {
+          position: absolute;
+          border-radius: 50%;
+          will-change: transform, opacity;
         }
-        @keyframes pulse3 {
-          0%, 100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.14; }
-          50% { transform: translate(-50%, -50%) scale(1.6); opacity: 0.04; }
+
+        .araye-ripple {
+          position: absolute;
+          border-radius: 50%;
+          will-change: transform, opacity;
         }
-        @keyframes drift1 {
-          0%, 100% { transform: translate(-50%, -50%) translateX(0) translateY(0); }
-          25% { transform: translate(-50%, -50%) translateX(40px) translateY(-30px); }
-          50% { transform: translate(-50%, -50%) translateX(-25px) translateY(20px); }
-          75% { transform: translate(-50%, -50%) translateX(20px) translateY(35px); }
+
+        @keyframes surdo {
+          0%   { transform: translate(-50%,-50%) scale(0.8)  translate(0,0);      opacity: 0.18; }
+          25%  { transform: translate(-50%,-50%) scale(1.1)  translate(40px,-30px); opacity: 0.12; }
+          50%  { transform: translate(-50%,-50%) scale(1.5)  translate(-25px,20px); opacity: 0.06; }
+          75%  { transform: translate(-50%,-50%) scale(1.2)  translate(20px,35px);  opacity: 0.10; }
+          100% { transform: translate(-50%,-50%) scale(0.8)  translate(0,0);      opacity: 0.18; }
         }
-        @keyframes drift2 {
-          0%, 100% { transform: translate(-50%, -50%) translateX(0) translateY(0); }
-          33% { transform: translate(-50%, -50%) translateX(-35px) translateY(25px); }
-          66% { transform: translate(-50%, -50%) translateX(25px) translateY(-20px); }
+
+        @keyframes repique {
+          0%   { transform: translate(-50%,-50%) scale(1.0)  translate(0,0);       opacity: 0.16; }
+          33%  { transform: translate(-50%,-50%) scale(1.4)  translate(-35px,25px); opacity: 0.06; }
+          66%  { transform: translate(-50%,-50%) scale(0.9)  translate(25px,-20px); opacity: 0.14; }
+          100% { transform: translate(-50%,-50%) scale(1.0)  translate(0,0);       opacity: 0.16; }
         }
+
+        @keyframes timbal {
+          0%   { transform: translate(-50%,-50%) scale(0.9)  translate(0,0);       opacity: 0.15; }
+          20%  { transform: translate(-50%,-50%) scale(1.3)  translate(20px,-15px); opacity: 0.07; }
+          40%  { transform: translate(-50%,-50%) scale(1.0)  translate(-15px,25px); opacity: 0.13; }
+          60%  { transform: translate(-50%,-50%) scale(1.5)  translate(30px,10px);  opacity: 0.05; }
+          80%  { transform: translate(-50%,-50%) scale(1.1)  translate(-20px,-20px);opacity: 0.11; }
+          100% { transform: translate(-50%,-50%) scale(0.9)  translate(0,0);       opacity: 0.15; }
+        }
+
+        @keyframes redoblante {
+          0%   { transform: translate(-50%,-50%) scale(1.0)  translate(0,0);       opacity: 0.12; }
+          50%  { transform: translate(-50%,-50%) scale(1.4)  translate(-20px,15px); opacity: 0.04; }
+          100% { transform: translate(-50%,-50%) scale(1.0)  translate(0,0);       opacity: 0.12; }
+        }
+
         @keyframes ripple {
-          0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.2; border-width: 3px; }
-          100% { transform: translate(-50%, -50%) scale(3); opacity: 0; border-width: 1px; }
+          0%   { transform: translate(-50%,-50%) scale(0.2); opacity: 0.3; }
+          100% { transform: translate(-50%,-50%) scale(3.0); opacity: 0; }
         }
       `}</style>
 
-      {/* Surdo - slow deep pulse */}
-      <div style={{
-        position: "absolute", left: "15%", bottom: "20%",
-        width: 500, height: 500, borderRadius: "50%",
-        background: "radial-gradient(circle, #1D6B4F 0%, transparent 70%)",
-        animation: "pulse1 4s ease-in-out infinite, drift1 25s ease-in-out infinite",
-      }} />
+      <div className="araye-bg-layer" aria-hidden="true">
+        {/* Surdo — slow, deep, 8s cycle */}
+        <div className="araye-circle" style={{
+          left: "15%", bottom: "20%", width: 500, height: 500,
+          background: "radial-gradient(circle, #1D6B4F 0%, transparent 70%)",
+          animation: "surdo 8s ease-in-out infinite",
+        }} />
 
-      {/* Repique - medium tempo */}
-      <div style={{
-        position: "absolute", right: "10%", top: "15%",
-        width: 420, height: 420, borderRadius: "50%",
-        background: "radial-gradient(circle, #D45225 0%, transparent 70%)",
-        animation: "pulse2 3s ease-in-out infinite, drift2 20s ease-in-out infinite",
-      }} />
+        {/* Repique — medium, 6s cycle */}
+        <div className="araye-circle" style={{
+          right: "10%", top: "15%", width: 420, height: 420,
+          background: "radial-gradient(circle, #D45225 0%, transparent 70%)",
+          animation: "repique 6s ease-in-out infinite",
+        }} />
 
-      {/* Timbal - faster */}
-      <div style={{
-        position: "absolute", left: "55%", top: "50%",
-        width: 380, height: 380, borderRadius: "50%",
-        background: "radial-gradient(circle, #EC9F28 0%, transparent 70%)",
-        animation: "pulse3 2.5s ease-in-out infinite, drift1 18s ease-in-out infinite reverse",
-      }} />
+        {/* Timbal — faster, complex, 5s cycle */}
+        <div className="araye-circle" style={{
+          left: "55%", top: "50%", width: 380, height: 380,
+          background: "radial-gradient(circle, #EC9F28 0%, transparent 70%)",
+          animation: "timbal 5s ease-in-out infinite",
+        }} />
 
-      {/* Redoblante - accent */}
-      <div style={{
-        position: "absolute", left: "35%", top: "10%",
-        width: 280, height: 280, borderRadius: "50%",
-        background: "radial-gradient(circle, #293845 0%, transparent 70%)",
-        animation: "pulse1 2s ease-in-out infinite 0.5s, drift2 22s ease-in-out infinite",
-      }} />
+        {/* Redoblante — quick accent, 2s cycle */}
+        <div className="araye-circle" style={{
+          left: "35%", top: "10%", width: 280, height: 280,
+          background: "radial-gradient(circle, #293845 0%, transparent 70%)",
+          animation: "redoblante 2s ease-in-out infinite",
+        }} />
 
-      {/* Ripple rings */}
-      <div style={{
-        position: "absolute", left: "70%", bottom: "30%",
-        width: 300, height: 300, borderRadius: "50%",
-        border: "3px solid rgba(29,107,79,0.25)",
-        animation: "ripple 5s ease-out infinite",
-      }} />
-      <div style={{
-        position: "absolute", left: "20%", top: "55%",
-        width: 250, height: 250, borderRadius: "50%",
-        border: "3px solid rgba(212,82,37,0.25)",
-        animation: "ripple 4.5s ease-out infinite 1.5s",
-      }} />
-      <div style={{
-        position: "absolute", right: "25%", top: "25%",
-        width: 220, height: 220, borderRadius: "50%",
-        border: "3px solid rgba(236,159,40,0.25)",
-        animation: "ripple 6s ease-out infinite 3s",
-      }} />
-    </div>
+        {/* Ripples — expanding rings */}
+        <div className="araye-ripple" style={{
+          left: "70%", bottom: "30%", width: 200, height: 200,
+          border: "3px solid rgba(29,107,79,0.35)",
+          animation: "ripple 5s ease-out infinite",
+        }} />
+        <div className="araye-ripple" style={{
+          left: "20%", top: "55%", width: 180, height: 180,
+          border: "3px solid rgba(212,82,37,0.35)",
+          animation: "ripple 4.5s ease-out infinite 1.5s",
+        }} />
+        <div className="araye-ripple" style={{
+          right: "25%", top: "25%", width: 160, height: 160,
+          border: "3px solid rgba(236,159,40,0.35)",
+          animation: "ripple 6s ease-out infinite 3s",
+        }} />
+      </div>
+    </>
   );
 }
