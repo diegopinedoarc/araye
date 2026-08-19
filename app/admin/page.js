@@ -214,7 +214,7 @@ export default function AdminPage() {
         {/* EVENTS TAB */}
         {tab === "events" && view === "list" && (
           <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28 }}>
+            <div className="event-list-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28 }}>
               <div>
                 <h1 className="page-title" style={{ fontWeight: 800, fontSize: "1.8rem", marginBottom: 4 }}>Eventos</h1>
                 <p style={{ color: "var(--gris)", fontSize: 14 }}>
@@ -366,7 +366,7 @@ export default function AdminPage() {
             {loadingData ? (
               <p style={{ color: "var(--gris)" }}>Cargando...</p>
             ) : (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 16 }}>
+              <div className="percs-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 16 }}>
                 {percs.map((p) => {
                   const dl = DRUM_LINES.find((d) => d.key === p.instrument);
                   return (
