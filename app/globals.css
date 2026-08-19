@@ -584,3 +584,21 @@ a {
   height: 18px;
   accent-color: var(--verde);
 }
+
+/* ═══════ HERO SPARKS ═══════ */
+@keyframes spark {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-600px) translateX(var(--drift, 0px)) scale(0.2);
+    opacity: 0;
+  }
+}

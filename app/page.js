@@ -43,6 +43,37 @@ export default function LandingPage() {
 
       {/* ═══════ HERO ═══════ */}
       <section className="hero" style={{ backgroundImage: "url(/background.png)", backgroundSize: "cover" }}>
+        {/* Sparks / embers effect */}
+        <div style={{ position: "absolute", inset: 0, zIndex: 1, overflow: "hidden", pointerEvents: "none" }}>
+          {Array.from({ length: 18 }).map((_, i) => {
+            const colors = ["#EC9F28", "#D45225", "#EC9F28", "#1D6B4F", "#fff"];
+            const size = 3 + Math.random() * 5;
+            const left = 5 + Math.random() * 90;
+            const delay = Math.random() * 8;
+            const duration = 6 + Math.random() * 6;
+            const drift = -40 + Math.random() * 80;
+            const color = colors[i % colors.length];
+            return (
+              <span
+                key={i}
+                style={{
+                  position: "absolute",
+                  bottom: -10,
+                  left: `${left}%`,
+                  width: size,
+                  height: size,
+                  borderRadius: "50%",
+                  background: color,
+                  boxShadow: `0 0 ${size * 2}px ${color}`,
+                  opacity: 0,
+                  animation: `spark ${duration}s ease-out ${delay}s infinite`,
+                  ["--drift"]: `${drift}px`,
+                }}
+              />
+            );
+          })}
+        </div>
+
         <div className="hero-content">
           <Image
             src="/logo.png"
