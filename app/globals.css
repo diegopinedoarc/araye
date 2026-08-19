@@ -426,16 +426,231 @@ a {
 }
 
 /* ═══════ RESPONSIVE ═══════ */
+
+/* Mobile bottom nav for admin */
+.mobile-bottom-nav {
+  display: none;
+}
+
 @media (max-width: 768px) {
+  /* Sidebar: hidden on mobile */
   .sidebar {
     display: none;
   }
-  .card {
-    padding: 20px;
+
+  /* Bottom nav: visible on mobile */
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background: var(--azul);
+    padding: 6px 0 env(safe-area-inset-bottom, 8px);
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
   }
+  .mobile-bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 10px;
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: color 0.2s;
+    border-radius: 8px;
+  }
+  .mobile-bottom-nav button.active {
+    color: var(--amarillo);
+  }
+
+  /* Admin main content */
+  .admin-main {
+    padding: 16px !important;
+    padding-bottom: 90px !important;
+    max-height: none !important;
+  }
+
+  /* Cards */
+  .card {
+    padding: 16px;
+    border-radius: 14px 14px 14px 5px;
+    box-shadow: 3px 4px 0 rgba(41, 56, 69, 0.06);
+  }
+
+  /* Buttons */
   .btn {
-    padding: 12px 20px;
+    padding: 11px 18px;
     font-size: 14px;
+  }
+  .btn-sm {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  .btn::after {
+    width: 5px;
+    height: 5px;
+    margin-left: 8px;
+  }
+
+  /* Event card layout mobile */
+  .event-card-mobile {
+    flex-direction: column !important;
+  }
+  .event-card-actions {
+    flex-direction: row !important;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .event-card-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* Forms */
+  .form-grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+  .formation-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Glass nav mobile */
+  .glass-nav .container {
+    padding: 10px 16px !important;
+  }
+  .nav-desktop-buttons {
+    gap: 8px !important;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 60px 16px 50px !important;
+  }
+  .hero-logo {
+    width: 110px !important;
+    height: 110px !important;
+  }
+  .hero-buttons {
+    flex-direction: column !important;
+    align-items: center;
+  }
+  .hero-buttons .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  /* Sections */
+  .section {
+    padding: 48px 16px !important;
+  }
+  .section-title {
+    font-size: 1.4rem !important;
+  }
+
+  /* Services grid */
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Steps */
+  .pasos-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  /* Contact buttons */
+  .contact-buttons {
+    flex-direction: column !important;
+    align-items: center;
+  }
+  .contact-buttons .btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  /* Auth pages */
+  .auth-card {
+    padding: 24px !important;
+    margin: 0 8px;
+  }
+
+  /* Toast mobile */
+  .toast {
+    left: 16px;
+    right: 16px;
+    top: 16px;
+    text-align: center;
+  }
+
+  /* Dashboard nav mobile */
+  .dash-nav-info {
+    display: none !important;
+  }
+
+  /* Percussionist event card mobile */
+  .perc-event-header {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .perc-role-badge {
+    align-self: flex-start !important;
+  }
+
+  /* Avatar */
+  .avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+  }
+
+  /* Badges wrap */
+  .event-meta {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  /* Assignment view */
+  .assign-card {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .assign-card select {
+    width: 100% !important;
+  }
+  .assign-summary {
+    flex-direction: column !important;
+  }
+
+  /* Page titles */
+  .page-title {
+    font-size: 1.4rem !important;
+  }
+
+  /* Formation summary in cards */
+  .formation-summary {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  /* Assigned percussionists */
+  .assigned-section {
+    padding: 10px !important;
+  }
+  .assigned-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
   }
 }
 

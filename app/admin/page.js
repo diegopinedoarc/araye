@@ -136,7 +136,7 @@ export default function AdminPage() {
 
   return (
     <div style={{ display: "flex", minHeight: "100vh" }}>
-      {/* ═══════ SIDEBAR ═══════ */}
+      {/* ═══════ SIDEBAR (desktop) ═══════ */}
       <aside className="sidebar">
         <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 32 }}>
           <Image src="/logo.png" alt="Arayé" width={36} height={36} />
@@ -189,14 +189,34 @@ export default function AdminPage() {
         </button>
       </aside>
 
+      {/* ═══════ MOBILE BOTTOM NAV ═══════ */}
+      <nav className="mobile-bottom-nav">
+        <button className={tab === "events" ? "active" : ""} onClick={() => { setTab("events"); setView("list"); setAssignEvent(null); }}>
+          <Icon name="calendar" size={22} color="currentColor" />
+          Eventos
+        </button>
+        <button className={tab === "percs" ? "active" : ""} onClick={() => { setTab("percs"); setView("list"); setAssignEvent(null); }}>
+          <Icon name="users" size={22} color="currentColor" />
+          Equipo
+        </button>
+        <button className={tab === "myevents" ? "active" : ""} onClick={() => { setTab("myevents"); setView("list"); setAssignEvent(null); }}>
+          <Icon name="music" size={22} color="currentColor" />
+          Mis Eventos
+        </button>
+        <button onClick={handleLogout}>
+          <Icon name="logOut" size={22} color="currentColor" />
+          Salir
+        </button>
+      </nav>
+
       {/* ═══════ MAIN ═══════ */}
-      <main style={{ flex: 1, padding: 32, overflowY: "auto", maxHeight: "100vh" }}>
+      <main className="admin-main" style={{ flex: 1, padding: 32, overflowY: "auto", maxHeight: "100vh" }}>
         {/* EVENTS TAB */}
         {tab === "events" && view === "list" && (
           <div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 28 }}>
               <div>
-                <h1 style={{ fontWeight: 800, fontSize: "1.8rem", marginBottom: 4 }}>Eventos</h1>
+                <h1 className="page-title" style={{ fontWeight: 800, fontSize: "1.8rem", marginBottom: 4 }}>Eventos</h1>
                 <p style={{ color: "var(--gris)", fontSize: 14 }}>
                   {events.length} evento{events.length !== 1 ? "s" : ""}
                 </p>
@@ -223,7 +243,7 @@ export default function AdminPage() {
                   const assigned = Object.keys(evt.assignments || {}).length;
                   const needed = totalFormation(evt.formation);
                   return (
-                    <div key={evt.id} className="card card-accent-naranja" style={{ display: "flex", gap: 20 }}>
+                    <div key={evt.id} className="card card-accent-naranja event-card-mobile" style={{ display: "flex", gap: 20 }}>
                       <div style={{ flex: 1 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
                           <h3 style={{ fontWeight: 700, fontSize: "1.1rem" }}>{evt.title}</h3>
@@ -292,7 +312,7 @@ export default function AdminPage() {
                           </div>
                         )}
                       </div>
-                      <div style={{ display: "flex", flexDirection: "column", gap: 8, flexShrink: 0 }}>
+                      <div className="event-card-actions" style={{ display: "flex", flexDirection: "column", gap: 8, flexShrink: 0 }}>
                         <button
                           className="btn btn-primary btn-sm"
                           onClick={() => { setAssignEvent(evt); setView("assign"); }}
@@ -460,7 +480,7 @@ function EventForm({ event, onSave, onCancel }) {
               <input className="input" placeholder="Ej: Casamiento Martínez-López" value={form.title} onChange={(e) => set("title", e.target.value)} required />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <div className="form-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
               <div>
                 <label className="label">Fecha *</label>
                 <input className="input" type="date" value={form.date} onChange={(e) => set("date", e.target.value)} required />
@@ -478,7 +498,7 @@ function EventForm({ event, onSave, onCancel }) {
               <input className="input" placeholder="Ej: Salón Puerto Madero, CABA" value={form.location} onChange={(e) => set("location", e.target.value)} required />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <div className="form-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
               <div>
                 <label className="label">Hora inicio</label>
                 <input className="input" type="time" value={form.startTime} onChange={(e) => set("startTime", e.target.value)} />
@@ -494,7 +514,7 @@ function EventForm({ event, onSave, onCancel }) {
               <label className="label" style={{ fontSize: 15, marginBottom: 14, fontFamily: "Poppins" }}>
                 Formación
               </label>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(155px, 1fr))", gap: 12 }}>
+              <div className="formation-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(155px, 1fr))", gap: 12 }}>
                 {DRUM_LINES.map((d) => (
                   <div
                     key={d.key}
@@ -540,7 +560,7 @@ function EventForm({ event, onSave, onCancel }) {
                 Incluye ensayo previo
               </label>
               {form.hasRehearsal && (
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 14 }}>
+                <div className="form-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 14 }}>
                   <div>
                     <label className="label">Fecha ensayo</label>
                     <input className="input" type="date" value={form.rehearsalDate} onChange={(e) => set("rehearsalDate", e.target.value)} />
@@ -584,13 +604,13 @@ function AssignmentView({ event, percusionistas, onAssign, onBack }) {
       <button className="btn btn-secondary btn-sm" onClick={onBack} style={{ marginBottom: 20 }}>
         <Icon name="arrowLeft" size={16} /> Volver
       </button>
-      <h1 style={{ fontWeight: 800, fontSize: "1.8rem", marginBottom: 4 }}>Asignar Percusionistas</h1>
+      <h1 className="page-title" style={{ fontWeight: 800, fontSize: "1.8rem", marginBottom: 4 }}>Asignar Percusionistas</h1>
       <p style={{ color: "var(--gris)", fontSize: 14, marginBottom: 24 }}>
         {event.title} — {event.date}
       </p>
 
       {/* Formation summary */}
-      <div className="card card-accent-amarillo" style={{ marginBottom: 24, display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+      <div className="card card-accent-amarillo assign-summary" style={{ marginBottom: 24, display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
         <span style={{ fontWeight: 700, fontSize: 14 }}>Formación:</span>
         {DRUM_LINES.map((d) => {
           const needed = event.formation?.[d.key] || 0;
@@ -614,7 +634,7 @@ function AssignmentView({ event, percusionistas, onAssign, onBack }) {
           return (
             <div
               key={p.uid}
-              className="card"
+              className="card assign-card"
               style={{
                 display: "flex",
                 alignItems: "center",

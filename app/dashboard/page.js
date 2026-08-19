@@ -66,7 +66,7 @@ export default function DashboardPage() {
             </span>
           </Link>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ textAlign: "right" }}>
+            <div className="dash-nav-info" style={{ textAlign: "right" }}>
               <div style={{ fontWeight: 700, fontSize: 14 }}>{userData?.name || user.email}</div>
               <div style={{ color: "var(--gris)", fontSize: 12 }}>Percusionista</div>
             </div>
@@ -81,7 +81,7 @@ export default function DashboardPage() {
       </nav>
 
       {/* CONTENT */}
-      <main style={{ padding: 32, maxWidth: 900, margin: "0 auto" }}>
+      <main className="admin-main" style={{ padding: 32, maxWidth: 900, margin: "0 auto" }}>
         <h1 style={{ fontWeight: 800, fontSize: "1.8rem", marginBottom: 4 }}>Mis Eventos</h1>
         <p style={{ color: "var(--gris)", fontSize: 14, marginBottom: 32 }}>
           Eventos a los que fuiste asignado
@@ -104,7 +104,7 @@ export default function DashboardPage() {
               const dl = DRUM_LINES.find((d) => d.key === myRole);
               return (
                 <div key={evt.id} className="card card-accent-naranja">
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
+                  <div className="perc-event-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
                     <div>
                       <h3 style={{ fontWeight: 700, fontSize: "1.1rem", marginBottom: 6 }}>{evt.title}</h3>
                       <span className="badge badge-naranja">{evt.type}</span>

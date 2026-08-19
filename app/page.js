@@ -30,7 +30,7 @@ export default function LandingPage() {
               ARAYÉ
             </span>
           </Link>
-          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <div className="nav-desktop-buttons" style={{ display: "flex", gap: 12, alignItems: "center" }}>
             <a href="#contacto" className="btn btn-secondary btn-sm">
               Contacto
             </a>
@@ -110,7 +110,7 @@ export default function LandingPage() {
             vibra del carnaval para casamientos, cumpleaños, eventos corporativos y
             más.
           </p>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+          <div className="hero-buttons" style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             <a href="#contacto" className="btn btn-primary" style={{ fontSize: 17, padding: "16px 36px" }}>
               Contratanos
             </a>
@@ -128,6 +128,7 @@ export default function LandingPage() {
           <div className="section-bar" style={{ background: "var(--naranja)" }} />
 
           <div
+            className="services-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
@@ -254,7 +255,7 @@ export default function LandingPage() {
             ¿Querés sumar percusión afrobrasilera a tu evento?
             Escribinos y te armamos una propuesta a medida.
           </p>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+          <div className="contact-buttons" style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             <a
               href="#"
               target="_blank"
