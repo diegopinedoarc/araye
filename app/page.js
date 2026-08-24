@@ -111,7 +111,7 @@ export default function LandingPage() {
             más.
           </p>
           <div className="hero-buttons" style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="#contacto" className="btn btn-primary" style={{ fontSize: 17, padding: "16px 36px" }}>
+            <a href="https://wa.me/5491123962269" target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ fontSize: 17, padding: "16px 36px" }}>
               Contratanos
             </a>
             <a href="#como-funciona" className="btn btn-secondary" style={{ fontSize: 17, padding: "16px 36px", borderColor: "rgba(255,255,255,0.3)", color: "#fff" }}>
@@ -257,21 +257,31 @@ export default function LandingPage() {
           </p>
           <div className="contact-buttons" style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
             <a
-              href="#"
+              href="https://wa.me/5491123962269"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"
-              style={{ fontSize: 17, padding: "16px 32px" }}
+              style={{ fontSize: 16, padding: "14px 28px" }}
             >
               <Icon name="phone" size={20} color="#fff" />
-              WhatsApp
+              Diego
+            </a>
+            <a
+              href="https://wa.me/5491144490899"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-whatsapp"
+              style={{ fontSize: 16, padding: "14px 28px" }}
+            >
+              <Icon name="phone" size={20} color="#fff" />
+              Matías
             </a>
             <a
               href="#"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-instagram"
-              style={{ fontSize: 17, padding: "16px 32px" }}
+              style={{ fontSize: 16, padding: "14px 28px" }}
             >
               <Icon name="instagram" size={20} color="#fff" />
               Instagram
